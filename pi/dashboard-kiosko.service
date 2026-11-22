@@ -1,0 +1,32 @@
+[Unit]
+Description=Dashboard (kiosko: Chromium en cage)
+Wants=dashboard-servidor.service
+After=systemd-user-sessions.service dashboard-servidor.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+User=@USUARIO@
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Environment=XDG_SESSION_TYPE=wayland
+# Espera a que el servidor conteste
+ExecStartPre=/bin/sh -c 'until curl -sf -o /dev/null http://127.0.0.1/; do sleep 1; done'
+TimeoutStartSec=180
+ExecStart=/usr/bin/cage -d -- /usr/bin/chromium --kiosk --ozone-platform=wayland --noerrdialogs --no-first-run --disable-infobars --password-store=basic --disable-pinch --overscroll-history-navigation=0 --check-for-update-interval=31536000 --lang=es --disable-features=Translate http://127.0.0.1/?kiosko
+# cage deja el puntero en el centro y el táctil no lo mueve. Se mueve con un puntero
+# virtual: así entra en Chromium, que lo oculta (cursor: none en modo kiosko).
+ExecStartPost=-/bin/sh -c '(for i in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 5; XDG_RUNTIME_DIR=/run/user/@UID@ WAYLAND_DISPLAY=wayland-0 wlrctl pointer move 2000 2000 2>/dev/null; done) &'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target

@@ -1,0 +1,48 @@
+/* Fósforo: terminal retro, verde sobre negro, monoespaciada y matriz de puntos. */
+@scope ([data-tema="fosforo"]) to ([data-tema]) {
+  :scope {
+    --fondo: #020602;
+    --fondo-pagina:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse 90% 70% at 50% 115%, rgba(60, 255, 110, .12) 0%, transparent 70%);
+    --panel: #061106;
+    --texto: #7dff8f;
+    --secundario: rgba(125, 255, 143, .55);
+    --acento: #d4ff5a;
+    --texto-sobre-acento: #031003;
+    --borde: rgba(125, 255, 143, .28);
+    --relleno-suave: rgba(125, 255, 143, .08);
+    --error: #ffb347;
+    --radio: 4px;
+    --tarjeta: linear-gradient(180deg, rgba(125, 255, 143, .06) 0%, rgba(125, 255, 143, .02) 100%), #041004;
+    --tarjeta-sombra: inset 0 1px 0 rgba(125, 255, 143, .14);
+    --fuente: ui-monospace, 'DejaVu Sans Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+    --matriz-apagado: .1;
+    --clima-sol: #ffd25a;
+    --clima-noche: #5affc8;
+    --clima-nubes: #a8d8b0;
+    --clima-niebla: #6f9a77;
+    --clima-lluvia: #5ad2ff;
+    --clima-nieve: #e6ffe9;
+    --clima-tormenta: #d4ff5a;
+  }
+
+  .titulo { text-transform: uppercase; letter-spacing: .08em; }
+  .titulo::before { content: '> '; opacity: .6; }
+
+  .widget[data-tono] { background-repeat: no-repeat; }
+  [data-tono='sol'] { background: radial-gradient(circle at 88% -5%, rgba(255, 210, 90, .30) 0%, transparent 60%); }
+  [data-tono='noche'] { background: radial-gradient(circle at 88% -5%, rgba(90, 255, 200, .20) 0%, transparent 60%); }
+  [data-tono='medio'] { background: radial-gradient(circle at 88% -5%, rgba(212, 255, 90, .25) 0%, transparent 60%); }
+  [data-tono='alto'] { background: radial-gradient(circle at 88% -5%, rgba(255, 140, 80, .32) 0%, transparent 65%); }
+  [data-tono='nubes'] { background: radial-gradient(ellipse at 70% 0%, rgba(168, 216, 176, .16) 0%, transparent 65%); }
+  [data-tono='niebla'] { background: linear-gradient(180deg, rgba(125, 255, 143, .10) 0%, transparent 40%, rgba(125, 255, 143, .08) 70%, transparent 100%); }
+  [data-tono='lluvia'] { background: repeating-linear-gradient(100deg, rgba(90, 210, 255, .06) 0 1px, transparent 1px 10px),
+    radial-gradient(circle at 85% 0%, rgba(90, 210, 255, .25) 0%, transparent 65%); }
+  [data-tono='nieve'] { background: radial-gradient(circle, rgba(230, 255, 233, .25) 1px, transparent 1.6px) 0 0 / 16px 16px; }
+  [data-tono='tormenta'] { background: radial-gradient(circle at 85% 0%, rgba(212, 255, 90, .28) 0%, transparent 60%); }
+  [data-fase='foco'] { background: radial-gradient(circle at 85% -5%, rgba(125, 255, 143, .24) 0%, transparent 60%); }
+  [data-fase='descanso'], [data-fase='largo'] { background: radial-gradient(circle at 85% -5%, rgba(90, 210, 255, .26) 0%, transparent 60%); }
+  [data-aviso] { background: radial-gradient(circle at 85% -5%, rgba(212, 255, 90, .24) 0%, transparent 60%); }
+  [data-tinte] { background: radial-gradient(circle at 15% -5%, color-mix(in srgb, var(--tinte, transparent) 40%, transparent) 0%, transparent 70%); }
+}

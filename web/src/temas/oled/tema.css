@@ -1,0 +1,43 @@
+/* Negro puro: todo negro, letra fina, acento naranja. El estado es solo una raya fina de color arriba. */
+@scope ([data-tema="oled"]) to ([data-tema]) {
+  :scope {
+    --fondo: #000;
+    --fondo-pagina: none;
+    --panel: #0b0b0b;
+    --texto: #d9d9d9;
+    --secundario: #6b6b6b;
+    --acento: #ff5a36;
+    --texto-sobre-acento: #000;
+    --borde: #1c1c1c;
+    --relleno-suave: #111;
+    --error: #ff5a36;
+    --radio: 0px;
+    --tarjeta: #000;
+    --tarjeta-sombra: none;
+    --peso-cifras: 200;
+    --matriz-apagado: 0;
+    --clima-sol: #c9a14a;
+    --clima-noche: #6b78c9;
+    --clima-nubes: #8a929c;
+    --clima-niebla: #5f656b;
+    --clima-lluvia: #3f6fc9;
+    --clima-nieve: #b8c4d0;
+    --clima-tormenta: #8a5fd1;
+  }
+
+  .titulo { font-weight: 400; color: var(--secundario); }
+
+  [data-tono='sol'] { box-shadow: inset 0 2px 0 var(--clima-sol); }
+  [data-tono='noche'] { box-shadow: inset 0 2px 0 var(--clima-noche); }
+  [data-tono='medio'] { box-shadow: inset 0 2px 0 var(--clima-sol); }
+  [data-tono='alto'] { box-shadow: inset 0 2px 0 var(--acento); }
+  [data-tono='nubes'] { box-shadow: inset 0 2px 0 var(--clima-nubes); }
+  [data-tono='niebla'] { box-shadow: inset 0 2px 0 var(--clima-niebla); }
+  [data-tono='lluvia'] { box-shadow: inset 0 2px 0 var(--clima-lluvia); }
+  [data-tono='nieve'] { box-shadow: inset 0 2px 0 var(--clima-nieve); }
+  [data-tono='tormenta'] { box-shadow: inset 0 2px 0 var(--clima-tormenta); }
+  [data-fase='foco'] { box-shadow: inset 0 2px 0 var(--acento); }
+  [data-fase='descanso'], [data-fase='largo'] { box-shadow: inset 0 2px 0 var(--clima-lluvia); }
+  [data-aviso] { box-shadow: inset 0 2px 0 var(--acento); }
+  [data-tinte] { box-shadow: inset 0 2px 0 var(--tinte, transparent); }
+}

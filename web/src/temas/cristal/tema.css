@@ -1,0 +1,42 @@
+/* Cristal: negro a turquesa, tarjetas translúcidas, acento amarillo y resplandores de color. */
+@scope ([data-tema="cristal"]) to ([data-tema]) {
+  :scope {
+    --fondo: #0a1214;
+    --fondo-pagina:
+      radial-gradient(ellipse 80% 60% at 75% 110%, rgba(31, 181, 191, .75) 0%, rgba(13, 93, 102, .45) 40%, transparent 75%),
+      radial-gradient(ellipse 60% 50% at 10% -10%, rgba(255, 255, 255, .06) 0%, transparent 70%),
+      linear-gradient(180deg, #050607 0%, #081012 50%, #0c2e33 100%);
+    --panel: #141b1e;
+    --texto: #f2f4f5;
+    --secundario: rgba(242, 244, 245, .55);
+    --acento: #efe35a;
+    --borde: rgba(255, 255, 255, .14);
+    --radio: 20px;
+    --tarjeta: linear-gradient(160deg, rgba(255, 255, 255, .11) 0%, rgba(255, 255, 255, .03) 100%);
+    --tarjeta-sombra: inset 0 1px 0 rgba(255, 255, 255, .10);
+    --fuente: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  /* El tiempo se cuenta con el resplandor de la tarjeta, sin iconos. */
+  .widget[data-tono] { background-repeat: no-repeat; }
+  [data-tono='sol'] { background: radial-gradient(circle at 88% -5%, rgba(255, 196, 84, .65) 0%, rgba(255, 140, 60, .22) 35%, transparent 65%); }
+  [data-tono='noche'] { background: radial-gradient(circle at 88% -5%, rgba(140, 160, 255, .40) 0%, rgba(60, 70, 160, .18) 35%, transparent 65%); }
+  [data-tono='medio'] { background: radial-gradient(circle at 88% -5%, color-mix(in srgb, var(--acento) 45%, transparent) 0%, transparent 65%); }
+  [data-tono='alto'] { background: radial-gradient(circle at 88% -5%, rgba(255, 110, 100, .50) 0%, rgba(255, 110, 100, .16) 40%, transparent 70%); }
+  [data-tono='nubes'] { background: radial-gradient(ellipse at 70% 0%, rgba(215, 225, 238, .30) 0%, transparent 65%); }
+  [data-tono='nubes'][data-noche] { background: radial-gradient(ellipse at 70% 0%, rgba(120, 135, 165, .28) 0%, transparent 65%); }
+  [data-tono='niebla'] { background: linear-gradient(180deg, rgba(225, 230, 235, .16) 0%, rgba(225, 230, 235, .04) 35%, rgba(225, 230, 235, .14) 60%, transparent 100%); }
+  [data-tono='lluvia'] { background: repeating-linear-gradient(105deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 12px),
+    radial-gradient(circle at 85% 0%, rgba(70, 140, 255, .55) 0%, rgba(40, 90, 200, .18) 40%, transparent 70%); }
+  [data-tono='nieve'] { background: radial-gradient(circle, rgba(255, 255, 255, .28) 1px, transparent 1.6px) 0 0 / 18px 18px,
+    radial-gradient(circle at 85% 0%, rgba(235, 245, 255, .45) 0%, transparent 65%); }
+  [data-tono='tormenta'] { background: linear-gradient(115deg, transparent 62%, rgba(239, 227, 90, .10) 64%, transparent 67%),
+    radial-gradient(circle at 85% 0%, rgba(160, 110, 255, .55) 0%, rgba(90, 50, 180, .2) 40%, transparent 70%); }
+
+  [data-fase='foco'] { background: radial-gradient(circle at 85% -5%, rgba(200, 240, 90, .38) 0%, transparent 60%); }
+  [data-fase='descanso'], [data-fase='largo'] { background: radial-gradient(circle at 85% -5%, rgba(110, 180, 255, .45) 0%, transparent 60%); }
+
+  /* Gmail con correo sin leer: resplandor amarillo. Spotify: el color de la carátula (--tinte). */
+  [data-aviso] { background: radial-gradient(circle at 85% -5%, rgba(239, 227, 90, .32) 0%, transparent 60%); }
+  [data-tinte] { background: radial-gradient(circle at 15% -5%, color-mix(in srgb, var(--tinte, transparent) 70%, transparent) 0%, transparent 70%); }
+}

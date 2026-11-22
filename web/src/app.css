@@ -1,0 +1,116 @@
+/* Estructura común a todos los temas. Colores, fuentes y efectos los pone cada tema en
+   src/temas/<id>/tema.css. Aquí solo hay valores neutros (especificidad 0) por si un tema no define alguno; se repiten en cada
+   elemento con data-tema para que una miniatura no herede variables del tema de la página. */
+:where(:root, [data-tema]) {
+  --fondo: #000;
+  --fondo-pagina: none;
+  --fondo-completa: var(--fondo-pagina), var(--fondo);
+  --panel: #111;
+  --texto: #fff;
+  --texto-fondo: var(--texto);
+  --secundario: rgba(255, 255, 255, .55);
+  --acento: #efe35a;
+  --texto-sobre-acento: #1d1d1f;
+  --borde: rgba(255, 255, 255, .14);
+  --relleno-suave: rgba(255, 255, 255, .08);
+  --error: #ff8a80;
+  --radio: 20px;
+  --tarjeta: transparent;
+  --tarjeta-borde: 1px solid var(--borde);
+  --tarjeta-sombra: none;
+  --fuente: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fuente-cifras: var(--fuente);
+  --peso-cifras: 600;
+  --matriz-apagado: .06;
+  --clima-sol: #ffc454;
+  --clima-noche: #8ca0ff;
+  --clima-nubes: #c9d4e3;
+  --clima-niebla: #9aa1aa;
+  --clima-lluvia: #4f8cff;
+  --clima-nieve: #eef5ff;
+  --clima-tormenta: #a06eff;
+}
+html { font-family: var(--fuente); }
+html, body { margin: 0; height: 100%; background: var(--fondo-pagina), var(--fondo); background-attachment: fixed;
+  color: var(--texto); overflow: hidden; }
+body { user-select: none; touch-action: none; }
+input, select { font: inherit; touch-action: manipulation; }
+button { font: inherit; cursor: pointer; color: inherit; }
+
+/* Cada módulo (tarjeta de la rejilla o vista completa) es un contenedor: todo lo de dentro se mide
+   con cqw/cqh/cqmin del propio módulo, así llena el espacio y se adapta al redimensionarlo. */
+.grid-stack-item-content.tarjeta {
+  background: var(--tarjeta); border: var(--tarjeta-borde); box-shadow: var(--tarjeta-sombra);
+  border-radius: var(--radio); overflow: hidden; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  container: modulo / size;
+}
+.tarjeta.editando { outline: 2px dashed var(--secundario); outline-offset: -2px; }
+/* En edición el contenido no recibe toques (ni sus botones): el clic llega a la tarjeta, que abre los ajustes. */
+.tarjeta.editando > :not(.quitar) { pointer-events: none; }
+
+/* Estructura común: título arriba, cifra grande en medio, pie e indicador abajo. */
+.widget {
+  --relleno: clamp(10px, 5cqmin, 44px);
+  position: relative; flex: 1; min-height: 0; padding: var(--relleno); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: clamp(4px, 2.5cqmin, 20px); border-radius: inherit;
+}
+.widget.completo { --relleno: clamp(24px, 6cqmin, 64px); }
+.titulo { font-weight: 600; font-size: clamp(12px, 5.5cqmin, 34px); line-height: 1.1; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.widget.completo .titulo { padding-right: var(--hueco-cerrar, 56px); }
+.cifra { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  gap: clamp(3px, 1.5cqmin, 12px); padding: clamp(0px, 2cqh, 24px) 0; box-sizing: border-box; }
+.cifra .matriz { max-height: 100%; }
+.unidad { white-space: nowrap; align-self: flex-end; margin-bottom: 18%; font-size: clamp(10px, 4.5cqmin, 30px); color: var(--secundario); }
+.cifra:has(.matriz) .unidad { margin-bottom: clamp(4px, 6cqh, 60px); }
+/* Cifras en texto (SVG): como la matriz, pero la unidad va pegada a la línea base del número. */
+.cifra .cifra-texto { max-height: 100%; }
+.cifra:has(.cifra-texto) .unidad { margin-bottom: clamp(2px, 1.5cqh, 12px); }
+.pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  font-size: clamp(11px, 4.2cqmin, 24px); color: var(--secundario); }
+.pie > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.secundario { color: var(--secundario); font-size: clamp(11px, 4.5cqmin, 24px); }
+
+.pildora { border: 1px solid var(--borde); background: var(--relleno-suave); color: var(--texto);
+  border-radius: 999px; padding: 8px 16px; min-height: 40px; }
+.pildora:disabled { opacity: .4; }
+.etiqueta-acento { background: var(--acento); color: var(--texto-sobre-acento); border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+
+.parpadeo { animation: parpadeo .5s ease-in-out 6; }
+@keyframes parpadeo { 50% { opacity: .35; } }
+
+.panel {
+  position: fixed; inset: 8% 10%; background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 20px; overflow: auto; z-index: 20; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+}
+.panel input, .panel select { background: var(--relleno-suave); color: var(--texto); border: 1px solid var(--borde); border-radius: 10px; padding: 6px 10px; }
+.aviso { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--borde);
+  border-radius: 999px; padding: 8px 16px; z-index: 30; font-size: 14px; }
+.aviso.error { background: var(--acento); color: var(--texto-sobre-acento); }
+.desfasado { font-size: clamp(11px, 3.6cqmin, 18px); color: var(--acento); }
+
+/* Botones redondos; el principal con el color de acento. Los usan Pomodoro y Spotify. */
+.botones { display: flex; gap: clamp(6px, 2.5cqmin, 18px); flex-shrink: 0; }
+.botones button {
+  --lado: clamp(34px, 15cqmin, 96px);
+  width: var(--lado); height: var(--lado); padding: calc(var(--lado) * .26); border-radius: 50%;
+  border: 1px solid var(--borde); background: var(--relleno-suave); touch-action: manipulation;
+}
+.botones .principal { background: var(--acento); color: var(--texto-sobre-acento); border-color: transparent; }
+.botones button:active { opacity: .7; }
+.botones button:disabled { opacity: .35; }
+
+.kiosko, .kiosko * { cursor: none !important; }
+
+/* Animaciones (ver docs/superpowers/specs/2026-11-14-dashboard-animaciones-design.md). El JS lee las duraciones de aquí. */
+:root {
+  --t-desliza: 260ms;
+  --t-abre: 260ms;
+  --t-pop: 120ms;
+  --escala-pop: 1.04;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-desliza: 0ms; --t-abre: 0ms; --t-pop: 0ms; --escala-pop: 1; }
+}

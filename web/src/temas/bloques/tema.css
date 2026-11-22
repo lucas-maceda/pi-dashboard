@@ -1,0 +1,57 @@
+/* Bloques: tarjetas de color sólido sobre negro, cifras muy gruesas. El estado se cuenta con el color de la tarjeta. */
+@scope ([data-tema="bloques"]) to ([data-tema]) {
+  :scope {
+    --fondo: #121212;
+    --fondo-pagina: none;
+    --fondo-completa: #f3efe6;
+    --panel: #f3efe6;
+    --texto: #141414;
+    --texto-fondo: #f3efe6;
+    --secundario: rgba(20, 20, 20, .62);
+    --acento: #141414;
+    --texto-sobre-acento: #f3efe6;
+    --borde: rgba(20, 20, 20, .18);
+    --relleno-suave: rgba(20, 20, 20, .08);
+    --error: #5c0b06;
+    --radio: 26px;
+    --tarjeta: #f3efe6;
+    --tarjeta-borde: none;
+    --tarjeta-sombra: none;
+    --fuente: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --peso-cifras: 800;
+    --matriz-apagado: .1;
+    --clima-sol: #f59e0b;
+    --clima-noche: #4f46e5;
+    --clima-nubes: #64748b;
+    --clima-niebla: #94a3b8;
+    --clima-lluvia: #2563eb;
+    --clima-nieve: #7fa7c9;
+    --clima-tormenta: #7c3aed;
+  }
+
+  /* Cada tarjeta un color, rotando por posición (también en la miniatura). */
+  .grid-stack-item:nth-child(5n+1) > .tarjeta, :scope.mini > .tarjeta:nth-child(5n+1) { --tarjeta: #ff6b3d; }
+  .grid-stack-item:nth-child(5n+2) > .tarjeta, :scope.mini > .tarjeta:nth-child(5n+2) { --tarjeta: #c9f04a; }
+  .grid-stack-item:nth-child(5n+3) > .tarjeta, :scope.mini > .tarjeta:nth-child(5n+3) { --tarjeta: #9fb8ff; }
+  .grid-stack-item:nth-child(5n+4) > .tarjeta { --tarjeta: #ffd23f; }
+  .grid-stack-item:nth-child(5n+5) > .tarjeta { --tarjeta: #f3efe6; }
+
+  .titulo { font-weight: 800; letter-spacing: -0.02em; }
+
+  [data-tono='sol'] { background: #ffc23d; }
+  [data-tono='noche'] { background: #8f9bff; }
+  [data-tono='medio'] { background: #ffd23f; }
+  [data-tono='alto'] { background: #ff5a4e; }
+  [data-tono='nubes'] { background: #cfd6e0; }
+  [data-tono='nubes'][data-noche] { background: #9aa3b5; }
+  [data-tono='niebla'] { background: #dfe3e6; }
+  [data-tono='lluvia'] { background: #6fa8ff; }
+  [data-tono='nieve'] { background: #f4f7fb; }
+  [data-tono='tormenta'] { background: #b18cff; }
+  [data-fase='foco'] { background: #c9f04a; }
+  [data-fase='descanso'], [data-fase='largo'] { background: #9fb8ff; }
+  [data-aviso] { background: #ffd23f; }
+  [data-tinte] { background: color-mix(in srgb, var(--tinte, #f3efe6) 55%, #f3efe6); }
+  .fecha[data-clase='vencida'] { font-weight: 700; }
+  .fecha[data-clase='hoy'] { font-weight: 700; text-decoration: underline; }
+}
