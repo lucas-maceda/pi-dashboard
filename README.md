@@ -2,8 +2,6 @@
 
 Dashboard táctil de tipo *bento* para una Raspberry Pi con pantalla pequeña: reloj, tiempo, pomodoro, Gmail, Google Calendar, Google Tasks, Spotify y uso de IA, en pantallas que se cambian deslizando el dedo. Se configura desde el propio dashboard o desde cualquier navegador de la red de casa.
 
-> **English:** a touch-friendly bento dashboard for a Raspberry Pi with a small screen (clock, weather, pomodoro, Gmail, Google Calendar, Google Tasks, Spotify and AI usage limits). FastAPI server + Svelte web app, shown full screen with Chromium in kiosk mode. The interface and the docs are in Spanish; the setup steps below work the same in any language.
-
 ## Qué hace
 
 - **Widgets**: Reloj, Tiempo (Open-Meteo, sin clave), Pomodoro (compartido entre todas las pantallas que lo miren), Gmail (no leídos de «Principal»), Calendario, Tareas (se pueden marcar como hechas), Spotify (lo que suena y controles) y Uso de IA (límites de 5 h y semanal de tu asistente de terminal).
