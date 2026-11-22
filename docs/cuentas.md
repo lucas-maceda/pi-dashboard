@@ -1,6 +1,6 @@
 # Conectar Google y Spotify
 
-Se hace **una vez, en el PC**, con el servidor corriendo en el PC (Google y Spotify solo vuelven a `127.0.0.1`)..
+Se hace **una vez, en el PC**, con el servidor corriendo en el PC (Google y Spotify solo vuelven a `127.0.0.1`).
 Las credenciales quedan en `datos/credenciales.json` (fuera de git). Si después montas el servidor en la Pi, se copia esa carpeta (ver [pi.md](pi.md)).
 
 Dirección de vuelta (la misma para los dos): `http://127.0.0.1:8000/api/cuentas/vuelta`
